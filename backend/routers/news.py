@@ -11,6 +11,7 @@ from config.db_config import get_database
 # 创建APIRouter实例
 router = APIRouter(prefix="/api/news",tags=["news"])
 
+# 新闻分类
 @router.get("/categories")
 async def get_categories(
         skip: int = 0,
@@ -24,6 +25,7 @@ async def get_categories(
         "data": categories
     }
 
+# 新闻列表
 @router.get("/list")
 async def get_news_list(
         category_id:int =  Query(...,alias = "categoryId"),
@@ -45,7 +47,7 @@ async def get_news_list(
         }
     }
 
-
+# 新闻详情
 @router.get("/detail")
 async def get_news_detail(
         news_id:int = Query(...,alias = "id"),

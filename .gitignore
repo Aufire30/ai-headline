@@ -56,3 +56,6 @@ node_modules/
 .vite/
 .vite-temp/
 dist/
+
+# 笔记
+项目笔记.md

@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models.users import User, UserToken
 from schemas.users import UserRequest
 from utils import security
+from utils.security import password_verify
 
 
 # 查询用户名是否已经存在
@@ -43,3 +44,13 @@ async def create_token(db:AsyncSession,user_id:int):
         await db.commit()
 
     return token
+
+# 验证用户状态
+async def authenticate_user(db:AsyncSession,username:str,password:str):
+    user = await get_user_by_username(db,username)
+    if not user:
+        return None
+    if not security.password_verify(password,user.password):
+        return None
+
+    return user

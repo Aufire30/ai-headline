@@ -2,7 +2,10 @@ from fastapi import FastAPI
 from routers import news,users
 from fastapi.middleware.cors import CORSMiddleware
 
+from utils.exception_register import exception_register
+
 app = FastAPI()
+exception_register(app)
 
 app.add_middleware(
     CORSMiddleware,
